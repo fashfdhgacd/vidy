@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-11-28T00:40:49.862Z",
+  "syncedAt": "2026-11-28T22:56:54.545Z",
   "trigger": "daily",
-  "upstream": 10970,
-  "added": 183,
+  "upstream": 10760,
+  "added": 0,
   "snapshotItems": 1581,
   "ok": true,
-  "runUrl": "https://github.com/fashfdhgacd/vidy/actions/runs/46089047405"
+  "runUrl": "https://github.com/fashfdhgacd/vidy/actions/runs/46199065789"
 }
