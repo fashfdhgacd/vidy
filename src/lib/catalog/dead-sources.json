@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28T20:46:54Z",
+  "checkedAt": "2026-11-29T07:49:30Z",
   "gone": {
     "16k099MjvyUeWkj": {
       "code": "16k099MjvyUeWkj",
@@ -704,5 +704,12 @@
       "status": 404
     }
   },
-  "suspect": {}
+  "suspect": {
+    "49mV97W8G8HKgAk": {
+      "code": "49mV97W8G8HKgAk",
+      "first": "2026-11-29T07:49:30Z",
+      "host": "Streamtape",
+      "status": 404
+    }
+  }
 }
