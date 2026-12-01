@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T08:52:50Z",
+  "checkedAt": "2026-12-01T02:27:46Z",
   "gone": {
     "16k099MjvyUeWkj": {
       "code": "16k099MjvyUeWkj",
@@ -710,5 +710,90 @@
       "status": 404
     }
   },
-  "suspect": {}
+  "suspect": {
+    "1jdGJJYDZvTeKw1": {
+      "code": "1jdGJJYDZvTeKw1",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "Lez7rWJDJpsRr8R": {
+      "code": "Lez7rWJDJpsRr8R",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "MjZ2Q08R90tmvgV": {
+      "code": "MjZ2Q08R90tmvgV",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "XYlGD42W1GiD9gw": {
+      "code": "XYlGD42W1GiD9gw",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "YP7dzzkV4WIvg81": {
+      "code": "YP7dzzkV4WIvg81",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "YVPAw4vAOkcO6M": {
+      "code": "YVPAw4vAOkcO6M",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "a0MWa7mQXDhx8V6": {
+      "code": "a0MWa7mQXDhx8V6",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "aP4wg2jDpAtQ1V": {
+      "code": "aP4wg2jDpAtQ1V",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "aRpM8x0Vz9iQ6p": {
+      "code": "aRpM8x0Vz9iQ6p",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "lkVAQrpeGLCdpV": {
+      "code": "lkVAQrpeGLCdpV",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "p8v7B68JwVCrORV": {
+      "code": "p8v7B68JwVCrORV",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "pYWjvqmLkOtXjr": {
+      "code": "pYWjvqmLkOtXjr",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "wZmmL0V7rMHl7o": {
+      "code": "wZmmL0V7rMHl7o",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "yDVwlzwBqdU1bWL": {
+      "code": "yDVwlzwBqdU1bWL",
+      "first": "2026-12-01T02:27:46Z",
+      "host": "Streamtape",
+      "status": 404
+    }
+  }
 }
