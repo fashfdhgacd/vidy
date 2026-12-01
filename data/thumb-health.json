@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-30T03:56:01.383Z",
+ "checkedAt": "2026-12-01T11:25:55.206Z",
  "dryRun": false,
  "partial": false,
  "checked": 11988,
@@ -12,12 +12,12 @@
   "notimage": 0,
   "absent": 349,
   "error": 0,
-  "repaired": 0,
-  "stillBad": 46,
+  "repaired": 37,
+  "stillBad": 9,
   "repairError": 0,
   "repairDeferred": 0,
   "noSource": 308,
-  "putarinResolved": 0
+  "putarinResolved": 24
  },
  "sources": {
   "videos-latest": {
@@ -45,12 +45,12 @@
    "notimage": 0,
    "absent": 38,
    "error": 0,
-   "repaired": 0,
-   "stillBad": 38,
+   "repaired": 37,
+   "stillBad": 1,
    "repairError": 0,
    "repairDeferred": 0,
    "noSource": 0,
-   "putarinResolved": 0
+   "putarinResolved": 24
   },
   "drp-bokep": {
    "total": 9,
@@ -165,7 +165,7 @@
    "putarinResolved": 0
   }
  },
- "latestPostersAdded": 0,
+ "latestPostersAdded": 24,
  "bad": [
   {
    "id": "by-uv63jks7gd3f",
@@ -193,192 +193,7 @@
    "verdict": "small"
   },
   {
-   "id": "CFQwWMDJXV",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "9pv3AhzFcF",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "t6PyN5KNDA",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "SkMYgxUWDD",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "kmgJEQqjTr",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "CfEYKrD3gS",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "3BXjd8Dav8",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "zZP45cU6Ym",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "dS4jfZyaqN",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "cJ9N95ECWR",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "UssXxwZUVb",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
    "id": "TfKmDXYWNj",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "EmTJv8mrZB",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "mSK4uAjKmT",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "M56R5zaNwb",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "an6z4Vdgnr",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "saav8btRCP",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "uAq259GY3d",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "P5XzVjfd3d",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "86SkHU2TgG",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "WV964EkHV7",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "QMAxcYFGTJ",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "NsJmF3RTrD",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "f99Wt3HgS2",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "AYJSpKHY3K",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "dsCgWe4uQc",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "VWGbsaM59u",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "Uw6ZPPB9Fs",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "XK9VbTczHY",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "pBQACescQW",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "dAzRNtTfJa",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "Ucu8WsGeCd",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "CFS5GrmXAc",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "WAHVB2PXyn",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "te6cXjGpXj",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "TmqEFfAhfV",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "9wfAN9KxSe",
-   "src": "putarin-latest",
-   "verdict": "absent"
-  },
-  {
-   "id": "XvsqrXvCB6",
    "src": "putarin-latest",
    "verdict": "absent"
   },
