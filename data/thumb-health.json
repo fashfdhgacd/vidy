@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-02T18:02:58.750Z",
+ "checkedAt": "2026-12-03T22:00:37.109Z",
  "dryRun": false,
  "partial": false,
  "checked": 11988,
@@ -213,35 +213,6 @@
    "verdict": "absent"
   }
  ],
- "errorSamples": [
-  {
-   "id": "TeW1Ivh6rNPn",
-   "why": "exception TypeError: fetch failed"
-  },
-  {
-   "id": "HsQgrCZxKp0B",
-   "why": "exception TypeError: fetch failed"
-  },
-  {
-   "id": "ZtP8AjP3FFhm",
-   "why": "exception TypeError: fetch failed"
-  },
-  {
-   "id": "dbWfNojh4ctO",
-   "why": "exception TimeoutError: The operation was aborted due to timeout"
-  },
-  {
-   "id": "eEH6LnVIGr2a",
-   "why": "exception TimeoutError: The operation was aborted due to timeout"
-  },
-  {
-   "id": "xLMAUCCmP8B9",
-   "why": "exception TimeoutError: The operation was aborted due to timeout"
-  },
-  {
-   "id": "2blOmMMpDPhZOq8",
-   "why": "exception TimeoutError: The operation was aborted due to timeout"
-  }
- ],
+ "errorSamples": [],
  "repairErrorSamples": []
 }
