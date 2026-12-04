@@ -18,7 +18,7 @@ test("robots.txt allows major search crawlers and lists the sitemap", () => {
   ]) {
     assert.match(robots, new RegExp(`^User-agent: ${agent}$`, "m"), `missing ${agent}`);
   }
-  assert.match(robots, /^Sitemap: https:\/\/videyy\.icu\/sitemap\.xml$/m);
+  assert.doesNotMatch(robots, /^Sitemap:/m);
   // Training-only Apple crawler stays blocked in the Cloudflare-managed block, not this file.
   assert.doesNotMatch(robots, /^User-agent: Applebot-Extended$/m);
 });

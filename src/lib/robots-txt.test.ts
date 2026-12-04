@@ -5,15 +5,13 @@ import { robotsTxtForOrigin } from "./robots-txt.ts";
 
 const template = readFileSync(new URL("../../public/robots.txt", import.meta.url), "utf8");
 
-test("videyy robots keep the videyy sitemap", () => {
-  const out = robotsTxtForOrigin(template, "https://videyy.icu");
-  assert.equal(out, template);
-  assert.match(out, /^Sitemap: https:\/\/videyy\.icu\/sitemap\.xml$/m);
-});
-
-test("videqsss robots point the sitemap at videqsss.icu only", () => {
-  const out = robotsTxtForOrigin(template, "https://videqsss.icu");
-  assert.match(out, /^Sitemap: https:\/\/videqsss\.icu\/sitemap\.xml$/m);
-  assert.equal(out.includes("videyy.icu"), false);
-  assert.equal(out.includes("koleksidrpinguin.com"), false);
+test("robots.txt does not advertise a satellite sitemap (pages canonical to the main site)", () => {
+  assert.doesNotMatch(template, /^Sitemap:/m);
+  const videyy = robotsTxtForOrigin(template, "https://videyy.icu");
+  const videqsss = robotsTxtForOrigin(template, "https://videqsss.icu");
+  assert.equal(videyy, template);
+  assert.doesNotMatch(videyy, /^Sitemap:/m);
+  assert.doesNotMatch(videqsss, /^Sitemap:/m);
+  assert.equal(videqsss.includes("videyy.icu"), false);
+  assert.equal(videqsss.includes("koleksidrpinguin.com"), false);
 });
