@@ -1,6 +1,7 @@
 /**
- * public/robots.txt is written for videyy.icu. On a videqsss build the Sitemap
- * line (and any other host mention) must use videqsss.icu.
+ * public/robots.txt is written for videyy.icu. On a videqsss build any host
+ * mention must use videqsss.icu. No Sitemap line: indexable pages canonical
+ * to koleksidrpinguin.com, so the satellite sitemap would list non-canonical URLs.
  */
 export function robotsTxtForOrigin(source: string, origin: string): string {
   let host = "";

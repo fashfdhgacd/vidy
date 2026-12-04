@@ -1,4 +1,5 @@
 import { findCategory } from "@/lib/catalog/categories";
+import { MAIN_ORIGIN } from "@/lib/main-canonical";
 
 /** Set at build time. videyy is the default worker; videqsss is a second build. */
 export const SITE_ID = import.meta.env.VITE_SITE_ID === "videqsss" ? "videqsss" : "videyy";
@@ -546,7 +547,7 @@ export function videoJsonLd(input: {
   const embed = (input.embedUrl || "").trim();
   const content = (input.contentUrl || "").trim();
   const thumb = seoVideoThumbnail(input.id, input.thumbnail);
-  const pageUrl = `${SITE_ORIGIN}/watch/${input.id}`;
+  const pageUrl = `${MAIN_ORIGIN}/watch/${input.id}`;
   const label = videoTextLabel(input.category);
 
   return {
@@ -557,16 +558,16 @@ export function videoJsonLd(input: {
     thumbnailUrl: thumb,
     uploadDate: realUploadDate(input.uploadDate) || uploadDateFromId(input.id),
     inLanguage: IS_VIDEQSSS ? "en" : "id",
-    isPartOf: { "@id": `${HOME_CANONICAL}#website` },
-    copyrightHolder: { "@id": `${HOME_CANONICAL}#organization` },
+    isPartOf: { "@id": `${MAIN_ORIGIN}/#website` },
+    copyrightHolder: { "@id": `${MAIN_ORIGIN}/#organization` },
     publisher: {
       "@type": "Organization",
-      "@id": `${HOME_CANONICAL}#organization`,
-      name: BRAND_NAME,
-      url: HOME_CANONICAL,
+      "@id": `${MAIN_ORIGIN}/#organization`,
+      name: "Koleksi Dr. Pinguin",
+      url: `${MAIN_ORIGIN}/`,
       logo: {
         "@type": "ImageObject",
-        url: SITE_LOGO,
+        url: `${MAIN_ORIGIN}/icon-512.png`,
         width: 512,
         height: 512,
       },
@@ -596,16 +597,14 @@ const BRAND_ALT_NAMES = [
 function websiteNode() {
   return {
     "@type": "WebSite",
-    "@id": `${HOME_CANONICAL}#website`,
-    name: BRAND_NAME,
-    alternateName: BRAND_ALT_NAMES,
-    url: HOME_CANONICAL,
+    "@id": `${MAIN_ORIGIN}/#website`,
+    name: "Koleksi Dr. Pinguin",
+    url: `${MAIN_ORIGIN}/`,
     inLanguage: IS_VIDEQSSS ? "en" : "id",
-    description: HOME_DESCRIPTION,
-    publisher: { "@id": `${HOME_CANONICAL}#organization` },
+    publisher: { "@id": `${MAIN_ORIGIN}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
-      target: `${SITE_ORIGIN}/?q={search_term_string}`,
+      target: `${MAIN_ORIGIN}/?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
@@ -614,17 +613,15 @@ function websiteNode() {
 function organizationNode() {
   return {
     "@type": "Organization",
-    "@id": `${HOME_CANONICAL}#organization`,
-    name: BRAND_NAME,
-    alternateName: BRAND_ALT_NAMES,
-    url: HOME_CANONICAL,
+    "@id": `${MAIN_ORIGIN}/#organization`,
+    name: "Koleksi Dr. Pinguin",
+    url: `${MAIN_ORIGIN}/`,
     logo: {
       "@type": "ImageObject",
-      url: SITE_LOGO,
+      url: `${MAIN_ORIGIN}/icon-512.png`,
       width: 512,
       height: 512,
     },
-    email: "dmca@videyy.icu",
     foundingLocation: "Indonesia",
   };
 }
@@ -665,8 +662,8 @@ export function collectionPageJsonLd(input: {
     url: input.url,
     description: input.description,
     inLanguage: input.lang || (IS_VIDEQSSS ? "en" : "id"),
-    isPartOf: { "@id": `${HOME_CANONICAL}#website` },
-    publisher: { "@id": `${HOME_CANONICAL}#organization` },
+    isPartOf: { "@id": `${MAIN_ORIGIN}/#website` },
+    publisher: { "@id": `${MAIN_ORIGIN}/#organization` },
     ...(items.length
       ? {
           mainEntity: {
@@ -675,7 +672,7 @@ export function collectionPageJsonLd(input: {
             itemListElement: items.map((v, i) => ({
               "@type": "ListItem",
               position: start + i,
-              url: `${SITE_ORIGIN}/watch/${encodeURIComponent(v.id)}`,
+              url: `${MAIN_ORIGIN}/watch/${encodeURIComponent(v.id)}`,
               name: v.title,
             })),
           },
