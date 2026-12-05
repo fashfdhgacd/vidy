@@ -1,11 +1,11 @@
 {
- "checkedAt": "2026-12-04T11:26:16.796Z",
+ "checkedAt": "2026-12-05T04:02:45.511Z",
  "dryRun": false,
  "partial": false,
- "checked": 11988,
+ "checked": 12065,
  "totals": {
-  "total": 11988,
-  "ok": 11671,
+  "total": 12065,
+  "ok": 11748,
   "placeholder": 0,
   "small": 5,
   "blank": 0,
@@ -69,8 +69,8 @@
    "putarinResolved": 0
   },
   "synced-catalog": {
-   "total": 687,
-   "ok": 674,
+   "total": 764,
+   "ok": 751,
    "placeholder": 0,
    "small": 0,
    "blank": 0,
