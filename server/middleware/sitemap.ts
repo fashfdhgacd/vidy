@@ -1,3 +1,4 @@
+import { canonicalDecision } from "../../src/lib/main-canonical";
 import { languageFamily } from "../../src/lib/language-family";
 /**
  * Dynamic sitemap for Google Search Console.
@@ -158,7 +159,7 @@ function watchEntries(
   });
 }
 
-function localizedEntries(entries: string[]) {
+function localizedEntries(entries: string[], satelliteOnly: boolean) {
   const seen = new Set<string>();
   return entries.flatMap(entry => {
     const value = /<loc>([^<]+)<\/loc>/.exec(entry)?.[1];
@@ -167,6 +168,7 @@ function localizedEntries(entries: string[]) {
     const urls = languageFamily(base.pathname + base.search);
     return [...new Set(Object.values(urls))].flatMap(path => {
       const url = new URL(path, base.origin).href;
+      if (satelliteOnly && canonicalDecision(path).kind !== "self") return [];
       if (seen.has(url)) return [];
       seen.add(url);
       return [entry.replace("<loc>" + value + "</loc>", "<loc>" + escapeXml(url) + "</loc>")];
@@ -174,8 +176,8 @@ function localizedEntries(entries: string[]) {
   });
 }
 
-function wrapUrlset(body: string[]): string {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${localizedEntries(body).join("\n")}\n</urlset>\n`;
+function wrapUrlset(body: string[], satelliteOnly = false): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${localizedEntries(body, satelliteOnly).join("\n")}\n</urlset>\n`;
 }
 
 function wrapIndex(locs: Array<{ loc: string; lastmod?: string }>): string {
@@ -204,6 +206,16 @@ function errorXml(method: string, message: string): Response {
     status: 500,
     headers: { "content-type": "application/xml; charset=utf-8" },
   });
+}
+
+async function buildSatellitePagesXml(): Promise<string> {
+  const pages = LEGAL_PATHS.map(path => urlEntry(SITE_ORIGIN + path, { lastmod: STATIC_PAGE_LASTMOD[path] }));
+  for (const landing of await indexableEnLandings()) {
+    for (let page = 1; page <= landing.pages; page++) {
+      pages.push(urlEntry(SITE_ORIGIN + enHref(landing.slug, page)));
+    }
+  }
+  return wrapUrlset(pages, true);
 }
 
 async function buildPagesXml(): Promise<string> {
@@ -268,10 +280,13 @@ export default async function sitemapMiddleware(
 
   const path = event.url.pathname;
   const isRoot = path === "/sitemap.xml";
+  if (isRoot) return xmlResponse(method, wrapIndex([{ loc: SITE_ORIGIN + "/sitemap-satellite.xml" }]));
+  const isCatalog = path === "/catalog-index.xml";
+  const isSatellite = path === "/sitemap-satellite.xml";
   const isPages = path === "/sitemap-pages.xml";
   const isWatch = path === "/sitemap-watch.xml";
   const watchChunkMatch = path.match(/^\/sitemap-watch-(\d+)\.xml$/);
-  if (!isRoot && !isPages && !isWatch && !watchChunkMatch) return next();
+  if (!isCatalog && !isSatellite && !isPages && !isWatch && !watchChunkMatch) return next();
 
   // Edge cache (Cache API, per colo, 1 jam): bots hitting the sitemap don't rebuild it each time.
   const edge = edgeCache();
@@ -292,7 +307,8 @@ export default async function sitemapMiddleware(
 
   try {
     let xml: string;
-    if (isPages) xml = await buildPagesXml();
+    if (isSatellite) xml = await buildSatellitePagesXml();
+    else if (isPages) xml = await buildPagesXml();
     else if (isWatch) xml = (await buildWatchXml(0)).xml;
     else if (watchChunkMatch) {
       const n = Number(watchChunkMatch[1]);

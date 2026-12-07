@@ -53,7 +53,7 @@ async function getText(url) {
 
 /** Video ids in the LIVE sitemap: public and indexable only (hidden / review-pending are not listed). */
 async function liveIds() {
-  const index = await getText(`${ORIGIN}/sitemap.xml`);
+  const index = await getText(`${ORIGIN}/catalog-index.xml`);
   const maps = [...index.matchAll(/<loc>([^<]+sitemap-watch-[^<]+)<\/loc>/g)].map((m) => m[1]);
   const ids = new Set();
   for (const m of maps) {

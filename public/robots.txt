@@ -129,4 +129,4 @@ Allow: /og-v2.jpg
 Allow: /brand-poster.jpg
 Allow: /brand-poster-6x5.jpg
 
-# Sitemap omitted: indexable pages already have a canonical on the main catalog site.
+Sitemap: https://videyy.icu/sitemap.xml
