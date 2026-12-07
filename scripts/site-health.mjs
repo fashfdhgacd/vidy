@@ -40,17 +40,18 @@ for (const p of ["/", "/kategori"]) {
 const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
 const sm = await get(`${BASE}/sitemap.xml`, { body: true });
 record("/sitemap.xml", sm, sm.status === 200 && sm.text.includes("<loc>"), sm.error || (sm.status === 200 ? "" : `HTTP ${sm.status}`));
+const catalog = await get(`${BASE}/catalog-index.xml`, { body: true });
 let watchUrls = [];
-if (sm.status === 200) {
-  if (sm.text.includes("<sitemapindex")) {
-    for (const child of locs(sm.text)) {
+if (catalog.status === 200) {
+  if (catalog.text.includes("<sitemapindex")) {
+    for (const child of locs(catalog.text)) {
       const c = await get(child, { body: true });
       const path = new URL(child).pathname;
       record(path, c, c.status === 200, c.error || (c.status === 200 ? "" : `HTTP ${c.status}`));
       if (c.status === 200) watchUrls.push(...locs(c.text).filter((u) => /\/watch\//.test(u)));
     }
   } else {
-    watchUrls = locs(sm.text).filter((u) => /\/watch\//.test(u));
+    watchUrls = locs(catalog.text).filter((u) => /\/watch\//.test(u));
   }
 }
 watchUrls = [...new Set(watchUrls)];

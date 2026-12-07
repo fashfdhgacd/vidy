@@ -90,7 +90,7 @@ function blocks(xml, tag) {
 
 /** path -> lastmod, from the live sitemap index and all child sitemaps. */
 async function liveUrls() {
-  const index = blocks(await getText(`${ORIGIN}/sitemap.xml`), "sitemap");
+  const index = blocks(await getText(`${ORIGIN}/catalog-index.xml`), "sitemap");
   if (!index.length) throw new Error("sitemap index kosong");
   const map = new Map();
   for (const s of index) {
