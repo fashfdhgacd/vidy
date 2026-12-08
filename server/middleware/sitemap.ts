@@ -11,7 +11,7 @@ import { LANDINGS, LANDING_INDEX_PAGES, LANDING_MIN_VIDEOS, LANDING_PAGE_SIZE, L
 import { isMinorContentTitle } from "../../src/lib/catalog/minor-detector.js";
 import { isSeoBlockedId } from "../../src/lib/catalog/seo-block";
 import { STATIC_PAGE_LASTMOD } from "../../src/lib/catalog/lastmod.js";
-import { listSitemapWatchEntries } from "../../src/lib/catalog/sitemap-entries";
+import { listSitemapWatchChunk, listSitemapWatchEntries } from "../../src/lib/catalog/sitemap-entries";
 import { enHref, keywordHref, keywordRoot } from "../../src/lib/catalog/halaman";
 import { indexableEnLandings } from "../../src/lib/catalog/en-landing-query";
 import { IS_VIDEQSSS, SITE_ORIGIN, cleanDisplayTitle, publicWatchDescription, seoVideoThumbnail } from "../../src/lib/seo";
@@ -144,12 +144,8 @@ function videoBlock(item: Awaited<ReturnType<typeof listSitemapWatchEntries>>[nu
   return parts.join("\n");
 }
 
-function watchEntries(
-  entries: Awaited<ReturnType<typeof listSitemapWatchEntries>>,
-  start: number,
-  end: number,
-): string[] {
-  return entries.slice(start, end).map((item) => {
+function watchEntries(entries: Awaited<ReturnType<typeof listSitemapWatchEntries>>): string[] {
+  return entries.map((item) => {
     const base = urlEntry(`${SITE_ORIGIN}/watch/${encodeURIComponent(item.id)}`, {
       changefreq: "weekly",
       priority: "0.6",
@@ -221,7 +217,7 @@ async function buildSatellitePagesXml(): Promise<string> {
 async function buildPagesXml(): Promise<string> {
   const [entries, landings, enLandings, latest] = await Promise.all([
     listSitemapWatchEntries(),
-    indexableLandings(),
+    IS_VIDEQSSS ? Promise.resolve([]) : indexableLandings(),
     indexableEnLandings(),
     listLatest(1, 1).catch(() => ({ total: 0 })),
   ]);
@@ -229,20 +225,9 @@ async function buildPagesXml(): Promise<string> {
   return wrapUrlset(pageEntries(newestLastmod(entries), landings, homePages, enLandings));
 }
 
-async function buildWatchXml(chunkIndex?: number): Promise<{ xml: string; total: number; chunks: number }> {
-  const entries = await listSitemapWatchEntries();
-  const chunks = Math.max(1, Math.ceil(entries.length / WATCH_CHUNK));
-  const idx = chunkIndex == null ? 0 : chunkIndex;
-  if (idx < 0 || idx >= chunks) {
-    return { xml: wrapUrlset([]), total: entries.length, chunks };
-  }
-  const start = idx * WATCH_CHUNK;
-  const end = Math.min(entries.length, start + WATCH_CHUNK);
-  return {
-    xml: wrapUrlset(watchEntries(entries, start, end)),
-    total: entries.length,
-    chunks,
-  };
+async function buildWatchXml(chunkIndex = 0): Promise<{ xml: string; chunks: number }> {
+  const { entries, chunks } = await listSitemapWatchChunk(chunkIndex, WATCH_CHUNK);
+  return { xml: wrapUrlset(watchEntries(entries)), chunks };
 }
 
 function maxLastmod(list: Array<{ lastmod?: string }>): string | undefined {
