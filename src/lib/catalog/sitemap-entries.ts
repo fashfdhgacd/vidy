@@ -46,7 +46,23 @@ function toSitemapLastmod(raw: unknown): string | undefined {
 const memo = new WeakMap<object, SitemapWatchEntry[]>();
 
 export async function listSitemapWatchEntries(): Promise<SitemapWatchEntry[]> {
+  return applyOwnerLastmod(await listBaseEntries());
+}
+
+/** Keep chunk order and total unchanged; only apply live dates to entries serialized in this response. */
+export async function listSitemapWatchChunk(
+  chunkIndex: number,
+  chunkSize: number,
+): Promise<{ entries: SitemapWatchEntry[]; chunks: number }> {
   const base = await listBaseEntries();
+  const chunks = Math.max(1, Math.ceil(base.length / chunkSize));
+  if (chunkIndex < 0 || chunkIndex >= chunks) return { entries: [], chunks };
+  const start = chunkIndex * chunkSize;
+  const entries = await applyOwnerLastmod(base.slice(start, start + chunkSize));
+  return { entries, chunks };
+}
+
+async function applyOwnerLastmod(base: SitemapWatchEntry[]): Promise<SitemapWatchEntry[]> {
   // Owner edits (title/category) are a significant change: lastmod moves to the edit date.
   let edits: Record<string, { at: number }> = {};
   try {
