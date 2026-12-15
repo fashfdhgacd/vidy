@@ -1,22 +1,22 @@
 {
- "checkedAt": "2026-12-14T10:24:56.969Z",
+ "checkedAt": "2026-12-15T16:24:11.682Z",
  "dryRun": false,
  "partial": false,
- "checked": 12233,
+ "checked": 12344,
  "totals": {
-  "total": 12233,
-  "ok": 11849,
+  "total": 12344,
+  "ok": 11931,
   "placeholder": 0,
   "small": 5,
   "blank": 0,
   "notimage": 0,
-  "absent": 379,
+  "absent": 408,
   "error": 0,
   "repaired": 0,
   "stillBad": 9,
   "repairError": 0,
   "repairDeferred": 0,
-  "noSource": 375,
+  "noSource": 404,
   "putarinResolved": 0
  },
  "sources": {
@@ -69,19 +69,19 @@
    "putarinResolved": 0
   },
   "synced-catalog": {
-   "total": 932,
-   "ok": 852,
+   "total": 1043,
+   "ok": 934,
    "placeholder": 0,
    "small": 0,
    "blank": 0,
    "notimage": 0,
-   "absent": 80,
+   "absent": 109,
    "error": 0,
    "repaired": 0,
    "stillBad": 1,
    "repairError": 0,
    "repairDeferred": 0,
-   "noSource": 79,
+   "noSource": 108,
    "putarinResolved": 0
   },
   "videos": {
