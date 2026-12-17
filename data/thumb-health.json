@@ -1,19 +1,19 @@
 {
- "checkedAt": "2026-12-16T10:05:11.183Z",
+ "checkedAt": "2026-12-17T02:59:05.238Z",
  "dryRun": false,
  "partial": false,
- "checked": 12349,
+ "checked": 12378,
  "totals": {
-  "total": 12349,
-  "ok": 11939,
+  "total": 12378,
+  "ok": 11967,
   "placeholder": 0,
   "small": 5,
   "blank": 0,
   "notimage": 0,
-  "absent": 405,
+  "absent": 406,
   "error": 0,
   "repaired": 0,
-  "stillBad": 9,
+  "stillBad": 10,
   "repairError": 0,
   "repairDeferred": 0,
   "noSource": 401,
@@ -69,16 +69,16 @@
    "putarinResolved": 0
   },
   "synced-catalog": {
-   "total": 1048,
-   "ok": 942,
+   "total": 1077,
+   "ok": 970,
    "placeholder": 0,
    "small": 0,
    "blank": 0,
    "notimage": 0,
-   "absent": 106,
+   "absent": 107,
    "error": 0,
    "repaired": 0,
-   "stillBad": 1,
+   "stillBad": 2,
    "repairError": 0,
    "repairDeferred": 0,
    "noSource": 105,
@@ -195,6 +195,11 @@
   {
    "id": "TfKmDXYWNj",
    "src": "putarin-latest",
+   "verdict": "absent"
+  },
+  {
+   "id": "dd-ru40xf811mzn",
+   "src": "synced-catalog",
    "verdict": "absent"
   },
   {
