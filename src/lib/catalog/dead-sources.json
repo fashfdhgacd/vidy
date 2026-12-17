@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T21:25:32Z",
+  "checkedAt": "2026-12-17T06:14:28Z",
   "gone": {
     "03093rWLgPTKDy": {
       "code": "03093rWLgPTKDy",
@@ -143,6 +143,12 @@
       "code": "3PY88QKDa6tdYWr",
       "host": "Streamtape",
       "since": "2026-12-11T06:13:29Z",
+      "status": 404
+    },
+    "3TR4RAesC3": {
+      "code": "3TR4RAesC3",
+      "host": "Putarin",
+      "since": "2026-12-17T06:14:28Z",
       "status": 404
     },
     "3VoW6vR6w2CdkYP": {
@@ -1719,10 +1725,46 @@
     }
   },
   "suspect": {
-    "3TR4RAesC3": {
-      "code": "3TR4RAesC3",
-      "first": "2026-12-16T21:25:32Z",
-      "host": "Putarin",
+    "GWMaWJ1ZebC1ePQ": {
+      "code": "GWMaWJ1ZebC1ePQ",
+      "first": "2026-12-17T06:14:28Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "P9YbDDA1YQHAY6": {
+      "code": "P9YbDDA1YQHAY6",
+      "first": "2026-12-17T06:14:28Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "Xd8VQBW2w7CDJxl": {
+      "code": "Xd8VQBW2w7CDJxl",
+      "first": "2026-12-17T06:14:28Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "gwMvljO8vLiqAZd": {
+      "code": "gwMvljO8vLiqAZd",
+      "first": "2026-12-17T06:14:28Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "mLZx2ylv2VFbxjZ": {
+      "code": "mLZx2ylv2VFbxjZ",
+      "first": "2026-12-17T06:14:28Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "vzLLMpgjVrFDRa": {
+      "code": "vzLLMpgjVrFDRa",
+      "first": "2026-12-17T06:14:28Z",
+      "host": "Streamtape",
+      "status": 404
+    },
+    "y8OY3Roqv0fej8": {
+      "code": "y8OY3Roqv0fej8",
+      "first": "2026-12-17T06:14:28Z",
+      "host": "Streamtape",
       "status": 404
     }
   }
