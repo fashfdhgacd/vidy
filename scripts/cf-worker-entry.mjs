@@ -132,7 +132,19 @@ function cacheableRequest(request, url) {
 const VERSION_FREE =
   /^\/(?:assets\/|thumb\/|videy-thumbs\/|api\/(?:img-proxy|tape-thumb|embed-thumb|puterin-thumb|og|frame)\b)|\.(?:jpe?g|png|webp|gif|avif|svg|ico|woff2?|css|js|mp4)$/i;
 
+/**
+ * Content key (Dec 2026, CPU cost): hash of the built server code + bundled data, written by
+ * scripts/cf-patch-wrangler.mjs. The deploy version id changed on EVERY deploy, including the
+ * ~hourly commits that only add videy-thumb images or touch data/ files the worker never reads, so
+ * every such deploy threw away the edge page cache and the catalog snapshot in every data centre and
+ * the next visitor of each page paid a full render (and cold isolates a ~3 s catalog build). The
+ * content key only changes when the worker's code or bundled data changes. Hashed /assets names are
+ * part of the bundle, so a code change that changes client files still starts a new cache. Without
+ * the stamp (placeholder not replaced) the deploy version id is used as before.
+ */
+const CONTENT_KEY = "__KDP_CONTENT_KEY__";
 function deployVersion(env) {
+  if (/^[a-f0-9]{16,64}$/.test(CONTENT_KEY)) return CONTENT_KEY.slice(0, 16);
   const id = env?.CF_VERSION_METADATA?.id;
   return typeof id === "string" && id ? id.slice(0, 12) : "";
 }
