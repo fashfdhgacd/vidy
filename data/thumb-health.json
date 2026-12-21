@@ -1,22 +1,22 @@
 {
- "checkedAt": "2026-12-20T01:38:04.306Z",
+ "checkedAt": "2026-12-21T01:46:59.084Z",
  "dryRun": false,
  "partial": false,
- "checked": 12578,
+ "checked": 12709,
  "totals": {
-  "total": 12578,
-  "ok": 12154,
+  "total": 12709,
+  "ok": 12283,
   "placeholder": 0,
   "small": 5,
   "blank": 0,
   "notimage": 0,
-  "absent": 419,
+  "absent": 421,
   "error": 0,
   "repaired": 0,
   "stillBad": 21,
   "repairError": 0,
   "repairDeferred": 0,
-  "noSource": 403,
+  "noSource": 405,
   "putarinResolved": 0
  },
  "sources": {
@@ -69,19 +69,19 @@
    "putarinResolved": 0
   },
   "synced-catalog": {
-   "total": 1277,
-   "ok": 1155,
+   "total": 1408,
+   "ok": 1284,
    "placeholder": 0,
    "small": 0,
    "blank": 0,
    "notimage": 0,
-   "absent": 122,
+   "absent": 124,
    "error": 0,
    "repaired": 0,
    "stillBad": 13,
    "repairError": 0,
    "repairDeferred": 0,
-   "noSource": 109,
+   "noSource": 111,
    "putarinResolved": 0
   },
   "videos": {
@@ -198,22 +198,12 @@
    "verdict": "absent"
   },
   {
+   "id": "mFKSCDQR2W",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
    "id": "Jbar7Ep8EJ",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
-   "id": "RpaWSCSX9P",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
-   "id": "vWXUBMtBT2",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
-   "id": "UzzFjfb8fD",
    "src": "synced-catalog",
    "verdict": "absent"
   },
@@ -228,7 +218,12 @@
    "verdict": "absent"
   },
   {
-   "id": "mFKSCDQR2W",
+   "id": "mA6GjMqQ9s",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
+   "id": "RpaWSCSX9P",
    "src": "synced-catalog",
    "verdict": "absent"
   },
@@ -238,7 +233,17 @@
    "verdict": "absent"
   },
   {
-   "id": "mA6GjMqQ9s",
+   "id": "9PyYagcrZt",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
+   "id": "UzzFjfb8fD",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
+   "id": "vWXUBMtBT2",
    "src": "synced-catalog",
    "verdict": "absent"
   },
@@ -249,11 +254,6 @@
   },
   {
    "id": "pXHXQEwmnX",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
-   "id": "9PyYagcrZt",
    "src": "synced-catalog",
    "verdict": "absent"
   },
