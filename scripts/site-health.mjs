@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Cek kesehatan situs harian (dipanggil .github/workflows/site-health.yml). Cuma GET publik,
 // ~20 request per run: beranda, /kategori, sitemap (+ chunk watch), 10 /watch acak, beberapa /thumb,
-// dan situs satelit (videyy.icu, videqsss.icu) harus 200 tanpa redirect. Exit 1 kalau ada masalah -> job gagal -> GitHub email ke pemilik.
+// dan situs satelit (videyy.icu, videqsss.icu) cek beranda lokal. Exit 1 kalau ada masalah -> job gagal -> GitHub email ke pemilik.
 const BASE = (process.env.SITE_URL || "https://videyy.icu").replace(/\/$/, "");
 const MIN_WATCH = Number(process.env.MIN_WATCH_URLS || 9000);
 const SAMPLE = Number(process.env.WATCH_SAMPLE || 10);
 const THUMBS = 3;
-// Satellite sites are standalone now (own Worker, own catalog): 200 with no redirect.
+// Satellite sites are standalone now (own Worker, own catalog): check the cookie-free locale entry and its destination.
 const SATELLITES = ["videqsss.icu", "videyy.icu"];
 const UA = "koleksi-site-health/1.0 (+github-actions)";
 
@@ -74,9 +74,17 @@ for (const [i, u] of pick.entries()) {
 }
 
 for (const d of SATELLITES) {
-  const r = await get(`https://${d}/`, { redirect: "manual" });
-  const ok = r.status === 200;
-  record(`https://${d}/`, r, ok, r.error || (ok ? "" : `harus 200 tanpa redirect, dapat ${r.status}${r.location ? ` -> ${r.location}` : ""}`));
+  const root = `https://${d}/`;
+  const r = await get(root, { redirect: "manual", body: true });
+  // Only follow the exact default locale emitted by locale-entry.ts.
+  const locale = r.status === 302 && r.location === "/ms";
+  const ok = locale || (r.status === 200 && r.text.length > 1000);
+  record(root, r, ok, r.error || (ok ? "" : "beranda kosong atau redirect tidak sesuai"));
+  if (locale) {
+    const page = await get(root + "ms", { redirect: "manual", body: true });
+    const valid = page.status === 200 && page.text.length > 1000;
+    record(root + "ms", page, valid, page.error || (valid ? "" : "harus 200 dengan isi halaman"));
+  }
 }
 
 console.log(lines.join("\n"));

@@ -1,6 +1,6 @@
 # Cek kesehatan situs tiap hari 08:00 WIB (gratis, GitHub Actions; tanpa cron Cloudflare).
 # scripts/site-health.mjs: beranda, /kategori, sitemap (jumlah watch URL >= batas), 10 /watch acak,
-# beberapa /thumb, domain redirect videqsss.icu & videyy.icu harus 301. ~20 GET per hari.
+# beberapa /thumb, cek beranda lokal videqsss.icu & videyy.icu. ~20 GET per hari.
 # Kalau ada masalah job gagal -> GitHub kirim email ke pemilik. Tanpa secret/env baru, tanpa commit.
 name: Site health
 
