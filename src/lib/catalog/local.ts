@@ -17,7 +17,7 @@ import {
 import { runtime } from "./local-shared";
 import { popularIds, tagOptions, titleTags } from "./title-tags";
 import { parseSearchQuery, scoreSearch, searchHayText } from "./search-rank";
-import { episodeLabel, parseSeries, seriesIndex } from "./series";
+import { episodeIds, episodeLabel, parseSeries } from "./series";
 import { catalogSlugs, isPublicHidden, isVideyNoThumbHidden, loadItems, multiServerOf, pageOf, sortByNewest } from "./local-cache";
 import { serverHostOf } from "./multi-server";
 import { aiPlusFrontOrder } from "./ai-plus-order";
@@ -354,9 +354,8 @@ async function seriesEpisodes(
   cache: CatalogCache,
   item: RawItem,
 ): Promise<{ episodes?: Array<{ id: string; ep: number; label?: string }> }> {
-  const key = seriesIndex(cache.items).byId.get(String(item.id));
-  if (!key) return {};
-  const ids = seriesIndex(cache.items).groups.get(key) || [];
+  const ids = episodeIds(cache.items, item);
+  if (!ids.length) return {};
   const out: Array<{ id: string; ep: number; label?: string }> = [];
   // Keyed by label, so "Episode 1 - 2" and a separate "Episode 1" both keep their own chip.
   const seen = new Set<string>();
