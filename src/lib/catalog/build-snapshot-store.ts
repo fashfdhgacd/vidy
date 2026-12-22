@@ -9,6 +9,7 @@
  * read by the same code and bundled data that wrote it. A separate named cache, never served to
  * visitors. Outside Cloudflare (dev, node tests) every call is a no-op and the catalog builds as before.
  */
+import { catalogSnapshotUrl } from "./site-sources";
 import { SNAPSHOT_SCHEMA } from "./build-snapshot";
 
 /** See CONTENT_KEY in scripts/cf-worker-entry.mjs (replaced at build by scripts/cf-patch-wrangler.mjs). */
@@ -80,7 +81,8 @@ export async function snapshotKey(listKey: string): Promise<string | null> {
     const version = /^[a-f0-9]{16,64}$/.test(CONTENT_KEY) ? CONTENT_KEY.slice(0, 16) : mod?.env?.CF_VERSION_METADATA?.id;
     if (typeof version !== "string" || !/^[A-Za-z0-9-]{8,64}$/.test(version)) return null;
     const lists = (await sha256Hex(listKey)).slice(0, 32);
-    return `https://videyy.icu/__catalog-snapshot/s${SNAPSHOT_SCHEMA}/${version}/${lists}`;
+    // Use the same build-time site selector as assembleLocal, never the request Host.
+    return catalogSnapshotUrl(import.meta.env.VITE_SITE_ID, SNAPSHOT_SCHEMA, version, lists);
   } catch {
     return null;
   }

@@ -19,6 +19,10 @@ export function siteIdFromEnv(raw: string | undefined): "videyy" | "videqsss" {
   return raw === "videqsss" ? "videqsss" : "videyy";
 }
 
+export function catalogSnapshotUrl(site: string | undefined, schema: number, version: string, lists: string): string {
+  return `https://${siteIdFromEnv(site)}.icu/__catalog-snapshot/s${schema}/${version}/${lists}`;
+}
+
 const SOURCE_RE: Record<string, RegExp> = {
   indoav: /indoav/i,
   userbokep: /userbokep/i,
