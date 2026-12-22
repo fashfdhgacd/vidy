@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { videqsssUsesOwnCatalog, allowsSource } from "./site-sources.ts";
+import { catalogSnapshotUrl, videqsssUsesOwnCatalog, allowsSource } from "./site-sources.ts";
 
 const config = {
   sites: {
@@ -52,4 +52,14 @@ test("videqsss keeps the shared catalog until the folder import is recorded", ()
   assert.equal(videqsssUsesOwnCatalog({ importedAt: null, items: [] }, "videqsss"), false);
   assert.equal(videqsssUsesOwnCatalog({ importedAt: "2026-11-10T00:00:00.000Z", items: [] }, "videqsss"), true);
   assert.equal(videqsssUsesOwnCatalog({ importedAt: "2026-11-10T00:00:00.000Z" }, "videyy"), false);
+});
+
+test("catalog snapshot keys use the build site and isolate deploys and owner edits", () => {
+  const key = catalogSnapshotUrl("videqsss", 2, "buildA", "listA");
+  assert.equal(key, "https://videqsss.icu/__catalog-snapshot/s2/buildA/listA");
+  for (const site of ["videyy", undefined, "untrusted.example"]) {
+    assert.equal(catalogSnapshotUrl(site, 2, "buildA", "listA"), "https://videyy.icu/__catalog-snapshot/s2/buildA/listA");
+  }
+  assert.notEqual(key, catalogSnapshotUrl("videqsss", 2, "buildB", "listA"));
+  assert.notEqual(key, catalogSnapshotUrl("videqsss", 2, "buildA", "listB"));
 });
