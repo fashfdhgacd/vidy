@@ -150,7 +150,7 @@ function flatKey(lower: string): string {
 }
 
 /** Every key a copy can meet another copy on: its merge key and its whole flat title. */
-function keysOf(it: ServerItem, key: string): string[] {
+export function keysOf(it: ServerItem, key: string): string[] {
   // Plain and short keys already contain the complete normalized title.
   // Series keys encode an episode instead, so they still need the flat alias.
   const flat = key.startsWith("x:") || isShort(key)
