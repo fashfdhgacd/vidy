@@ -1,22 +1,22 @@
 {
- "checkedAt": "2026-12-23T03:05:46.009Z",
+ "checkedAt": "2026-12-24T03:01:52.207Z",
  "dryRun": false,
  "partial": false,
  "checked": 12788,
  "totals": {
   "total": 12788,
-  "ok": 12355,
+  "ok": 12365,
   "placeholder": 0,
   "small": 5,
   "blank": 1,
   "notimage": 0,
-  "absent": 427,
+  "absent": 417,
   "error": 0,
   "repaired": 0,
   "stillBad": 22,
   "repairError": 0,
   "repairDeferred": 0,
-  "noSource": 411,
+  "noSource": 401,
   "putarinResolved": 0
  },
  "sources": {
@@ -70,18 +70,18 @@
   },
   "synced-catalog": {
    "total": 1487,
-   "ok": 1356,
+   "ok": 1366,
    "placeholder": 0,
    "small": 0,
    "blank": 1,
    "notimage": 0,
-   "absent": 130,
+   "absent": 120,
    "error": 0,
    "repaired": 0,
    "stillBad": 14,
    "repairError": 0,
    "repairDeferred": 0,
-   "noSource": 117,
+   "noSource": 107,
    "putarinResolved": 0
   },
   "videos": {
@@ -208,12 +208,12 @@
    "verdict": "absent"
   },
   {
-   "id": "mA6GjMqQ9s",
+   "id": "mFKSCDQR2W",
    "src": "synced-catalog",
    "verdict": "absent"
   },
   {
-   "id": "UzzFjfb8fD",
+   "id": "mA6GjMqQ9s",
    "src": "synced-catalog",
    "verdict": "absent"
   },
@@ -228,26 +228,6 @@
    "verdict": "absent"
   },
   {
-   "id": "nqF6NdWUd3",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
-   "id": "mFKSCDQR2W",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
-   "id": "qxG3bfZGn6",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
-   "id": "pXHXQEwmnX",
-   "src": "synced-catalog",
-   "verdict": "absent"
-  },
-  {
    "id": "9PyYagcrZt",
    "src": "synced-catalog",
    "verdict": "absent"
@@ -258,7 +238,27 @@
    "verdict": "absent"
   },
   {
+   "id": "UzzFjfb8fD",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
    "id": "vWXUBMtBT2",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
+   "id": "nqF6NdWUd3",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
+   "id": "qxG3bfZGn6",
+   "src": "synced-catalog",
+   "verdict": "absent"
+  },
+  {
+   "id": "pXHXQEwmnX",
    "src": "synced-catalog",
    "verdict": "absent"
   },
@@ -278,23 +278,6 @@
    "verdict": "absent"
   }
  ],
- "errorSamples": [
-  {
-   "id": "gru6nwRYTq",
-   "why": "exception TypeError: fetch failed"
-  },
-  {
-   "id": "9Yi3CpIlbjKR",
-   "why": "exception TypeError: fetch failed"
-  },
-  {
-   "id": "vd-jpxWcjCSxv6Dy",
-   "why": "exception TypeError: fetch failed"
-  },
-  {
-   "id": "vd-sLY3TSKBltSQA",
-   "why": "exception TypeError: fetch failed"
-  }
- ],
+ "errorSamples": [],
  "repairErrorSamples": []
 }
